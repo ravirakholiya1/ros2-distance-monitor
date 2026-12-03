@@ -24,3 +24,17 @@ ros2 run distance_monitor distance_filter --ros-args -p warn_distance:=6.0
 
 ## Concepts used
 ROS 2 nodes, publishers/subscribers, topics, parameters, colcon build, Docker, 1D Kalman filter (predict/update)
+
+## C++ version (rclcpp) – package `distance_monitor_cpp`
+The same system implemented in **C++ with rclcpp**, plus a **ROS 2 service**:
+- `distance_sensor_cpp` – publisher with `create_wall_timer` at 10 Hz
+- `distance_filter_cpp` – subscriber, 1D Kalman filter, publisher, parameter `warn_distance`
+- Service `/reset_filter` (`std_srvs/srv/Trigger`) resets the Kalman filter
+
+```bash
+colcon build && source install/setup.bash
+ros2 run distance_monitor_cpp distance_sensor_cpp
+ros2 run distance_monitor_cpp distance_filter_cpp
+ros2 service call /reset_filter std_srvs/srv/Trigger
+ros2 param set /distance_filter_cpp warn_distance 6.0
+```
