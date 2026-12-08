@@ -1,0 +1,9 @@
+# Goal: distance to the object the robot should stop at [m]
+float32 target_distance
+---
+# Result
+bool success
+float32 final_distance
+---
+# Feedback: current distance to the object [m]
+float32 current_distance

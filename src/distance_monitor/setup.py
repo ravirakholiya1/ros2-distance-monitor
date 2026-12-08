@@ -26,6 +26,8 @@ setup(
         'console_scripts': [
             'distance_sensor = distance_monitor.distance_sensor:main',
             'distance_filter = distance_monitor.distance_filter:main',
+            'approach_server = distance_monitor.approach_server:main',
+            'approach_client = distance_monitor.approach_client:main',
         ],
     },
   
